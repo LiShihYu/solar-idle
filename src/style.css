@@ -80,6 +80,13 @@ button:disabled {
   border-color: #1f5f99;
 }
 
+footer {
+  margin-bottom: 16px;
+  font-size: 12px;
+  text-align: center;
+  color: #616e7c;
+}
+
 #scene {
   --shade: 0.2;
   --glass-light: #d8f0fb;
