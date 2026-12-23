@@ -118,3 +118,37 @@ button:disabled {
 #scene:not([data-weather='雨']) .rain {
   display: none;
 }
+
+#scene .eastbound {
+  transform: translateX(420px);
+  animation: drive-east 14s linear -6s infinite;
+}
+
+#scene .westbound {
+  transform: translateX(720px);
+  animation: drive-west 19s linear -6s infinite;
+}
+
+@keyframes drive-east {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(1060px);
+  }
+}
+
+@keyframes drive-west {
+  from {
+    transform: translateX(1060px);
+  }
+  to {
+    transform: translateX(-60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scene .car {
+    animation: none;
+  }
+}

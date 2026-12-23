@@ -1,6 +1,7 @@
 export const GOAL_KWH = 50_000
 export const PRICE_PER_KWH = 0.5
-export const WEATHER_SECONDS = 30
+export const WEATHER_MIN_SECONDS = 20
+export const WEATHER_MAX_SECONDS = 60
 export const OFFLINE_MAX_SECONDS = 8 * 60 * 60
 export const OFFLINE_WEATHER = 0.4
 export const OFFLINE_GAP_SECONDS = 5 * 60
@@ -36,15 +37,18 @@ export function newState(speed = DEFAULT_SPEED): State {
   return { money: 0, totalKwh: 0, panels: 1, efficiency: 0, speed }
 }
 
-/** roll 為 0（含）到 1（不含）的亂數 */
+/** 各種天氣機率相同；roll 為 0（含）到 1（不含）的亂數 */
 export function pickWeather(roll: number): Weather {
-  if (roll < 0.5) return WEATHERS[0]
-  if (roll < 0.85) return WEATHERS[1]
-  return WEATHERS[2]
+  return WEATHERS[Math.floor(roll * WEATHERS.length)]
+}
+
+/** 這次天氣持續的秒數；roll 為 0（含）到 1（不含）的亂數 */
+export function weatherDuration(roll: number): number {
+  return WEATHER_MIN_SECONDS + roll * (WEATHER_MAX_SECONDS - WEATHER_MIN_SECONDS)
 }
 
 export function newGame(state: State, random = Math.random): Game {
-  return { state, weather: pickWeather(random()), weatherLeft: WEATHER_SECONDS }
+  return { state, weather: pickWeather(random()), weatherLeft: weatherDuration(random()) }
 }
 
 /** 每秒發電量(kWh)，不含速度倍率 */
@@ -104,7 +108,7 @@ export function advance(game: Game, seconds: number, random = Math.random): Game
     weatherLeft -= step
     if (weatherLeft <= 0) {
       weather = pickWeather(random())
-      weatherLeft = WEATHER_SECONDS
+      weatherLeft = weatherDuration(random())
     }
   }
   return { state, weather, weatherLeft }

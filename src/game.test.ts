@@ -12,6 +12,7 @@ import {
   panelPrice,
   pickWeather,
   reachedGoal,
+  weatherDuration,
   type Game,
 } from './game.ts'
 
@@ -74,16 +75,29 @@ describe('購買', () => {
 })
 
 describe('天氣', () => {
-  it('依機率分界抽選', () => {
+  it('三種天氣機率相同', () => {
     expect(pickWeather(0)).toBe(sunny)
-    expect(pickWeather(0.499)).toBe(sunny)
-    expect(pickWeather(0.5)).toBe(cloudy)
-    expect(pickWeather(0.849)).toBe(cloudy)
-    expect(pickWeather(0.85)).toBe(rainy)
+    expect(pickWeather(0.333)).toBe(sunny)
+    expect(pickWeather(0.334)).toBe(cloudy)
+    expect(pickWeather(0.666)).toBe(cloudy)
+    expect(pickWeather(0.667)).toBe(rainy)
     expect(pickWeather(0.999)).toBe(rainy)
   })
 
-  it('滿 30 秒才重抽，不受速度影響', () => {
+  it('每次持續 20 到 60 秒', () => {
+    expect(weatherDuration(0)).toBe(20)
+    expect(weatherDuration(0.5)).toBe(40)
+    expect(weatherDuration(0.999)).toBeLessThan(60)
+  })
+
+  it('重抽時一併決定下次的間隔', () => {
+    const rolls = [0.5, 0.25]
+    const game = advance(sunnyGame(1), 30, () => rolls.shift()!)
+    expect(game.weather).toBe(cloudy)
+    expect(game.weatherLeft).toBeCloseTo(30)
+  })
+
+  it('時間到才重抽，不受速度影響', () => {
     expect(advance(sunnyGame(3), 29, alwaysRainy).weather).toBe(sunny)
     expect(advance(sunnyGame(3), 30, alwaysRainy).weather).toBe(rainy)
   })
@@ -91,7 +105,7 @@ describe('天氣', () => {
   it('一次經過較長時間時，依各段天氣分別計算', () => {
     const { state, weatherLeft } = advance(sunnyGame(1), 40, alwaysRainy)
     expect(state.totalKwh).toBeCloseTo(30 + 10 * 0.25)
-    expect(weatherLeft).toBeCloseTo(20)
+    expect(weatherLeft).toBeCloseTo(weatherDuration(0.99) - 10)
   })
 })
 

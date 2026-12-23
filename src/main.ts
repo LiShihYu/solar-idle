@@ -14,7 +14,7 @@ import {
   type State,
 } from './game.ts'
 import { loadSave, writeSave } from './save.ts'
-import { drawScene } from './scene.ts'
+import { drawCars, drawStreet, drawWeather } from './scene.ts'
 
 const UPDATE_MS = 250
 const SAVE_MS = 10_000
@@ -24,6 +24,7 @@ function element<T extends HTMLElement>(id: string): T {
 }
 
 const sceneView = document.querySelector<SVGSVGElement>('#scene')!
+const streetLayer = document.querySelector<SVGGElement>('#street')!
 const moneyText = element('money')
 const rateText = element('rate')
 const weatherText = element('weather')
@@ -51,16 +52,16 @@ function loadState(): State {
 
 let game = newGame(loadState())
 let lastUpdate = Date.now()
-let drawnScene = ''
+let drawnStreet = ''
 
 // 每秒更新多次，只有板數或效率改變時才重畫街景
 function renderScene(): void {
   const { state, weather } = game
   sceneView.dataset.weather = weather.name
   const key = `${state.panels}/${state.efficiency}`
-  if (key === drawnScene) return
-  sceneView.innerHTML = drawScene(state)
-  drawnScene = key
+  if (key === drawnStreet) return
+  streetLayer.innerHTML = drawStreet(state)
+  drawnStreet = key
 }
 
 function render(): void {
@@ -114,6 +115,9 @@ resetButton.addEventListener('click', () => {
   writeSave(game.state, lastUpdate)
   render()
 })
+
+document.querySelector('#cars')!.innerHTML = drawCars()
+document.querySelector('#sky')!.innerHTML = drawWeather()
 
 setInterval(update, UPDATE_MS)
 setInterval(() => {

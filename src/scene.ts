@@ -536,11 +536,13 @@ function lamp(x: number, y: number): string {
   )
 }
 
-function car(x: number, y: number, body: string, roof: string, dark: string, direction: 1 | -1): string {
-  const [a, b] = project(x, y)
+/** 水平位置由 CSS 動畫控制 */
+function car(y: number, body: string, roof: string, dark: string, direction: 1 | -1): string {
+  const b = project(0, y)[1]
   return (
-    `<rect class="shade" x="${a - 31}" y="${b - 17}" width="74" height="35" rx="8"/>` +
-    `<g transform="translate(${a} ${b}) scale(${direction} 1)">` +
+    `<g class="car ${direction === 1 ? 'eastbound' : 'westbound'}">` +
+    `<rect class="shade" x="-22" y="${b - 11}" width="52" height="24" rx="6"/>` +
+    `<g transform="translate(0 ${b}) scale(${direction * 0.7} 0.7)">` +
     rect(-28, 9, 14, 9, '#23292f', 'rx="4"') +
     rect(14, 9, 14, 9, '#23292f', 'rx="4"') +
     rect(-35, -16, 70, 30, dark, 'rx="8"') +
@@ -553,7 +555,7 @@ function car(x: number, y: number, body: string, roof: string, dark: string, dir
     rect(32, 1, 3, 6, '#fff6cf', 'rx="1"') +
     rect(-35, -15, 2.5, 6, '#d6453d', 'rx="1"') +
     rect(-35, 1, 2.5, 6, '#d6453d', 'rx="1"') +
-    '</g>'
+    '</g></g>'
   )
 }
 
@@ -569,7 +571,8 @@ function puddles(): string {
     .join('')
 }
 
-function weatherLayer(): string {
+/** 雲影和雨絲，疊在街景和車子上面 */
+export function drawWeather(): string {
   const random = seededRandom(11)
   const clouds = [[170, 110, 250, 120], [560, 330, 280, 120], [880, 150, 220, 130], [260, 560, 260, 110], [900, 570, 200, 110]]
   const drops = times(150, () => {
@@ -622,8 +625,15 @@ function definitions(efficiency: number): string {
 
 // ---- 組合 ----
 
-/** 街景的 SVG 內容；天氣由外層 svg 的 data-weather 控制 */
-export function drawScene(state: State): string {
+/** 車子獨立一層，重畫街景時才不會跳回起點 */
+export function drawCars(): string {
+  return (
+    car(408, '#f3b63f', '#ffd16d', '#b87a17', 1) + car(373, '#4f8fc9', '#83b8e4', '#2f6496', -1)
+  )
+}
+
+/** 地面與建築；天氣由外層 svg 的 data-weather 控制 */
+export function drawStreet(state: State): string {
   const { roofs, extra } = layoutPanels(state.panels)
   const [, shopRoof, apartmentRoof, schoolRoof, factoryRoof] = roofs
   const trees: [number, number, number][] = [
@@ -649,15 +659,12 @@ export function drawScene(state: State): string {
     fence(30, 322, 13) + fence(160, 322, 9) +
     tree(258, 316, 0.75) + tree(566, 318, 0.85) + tree(890, 300) + bush(935, 300) + bush(960, 312, 0.8) +
     lamp(275, 346) + lamp(590, 346) + lamp(880, 346) +
-    car(420, 408, '#f3b63f', '#ffd16d', '#b87a17', 1) +
-    car(720, 374, '#4f8fc9', '#83b8e4', '#2f6496', -1) +
     (schoolRoof.built ? school(schoolRoof.panels) : lot(70, 510, 380, 215, '學校')) +
     (factoryRoof.built ? factory(factoryRoof.panels) : lot(530, 510, 400, 215, '工廠')) +
     tree(28, 560) + bush(30, 620, 0.9) + tree(32, 690, 0.9) +
     tree(490, 560, 0.95) + bush(490, 620) + tree(492, 700) +
     tree(968, 600) + bush(965, 690) +
     '</g>' +
-    weatherLayer() +
     badge
   )
 }
