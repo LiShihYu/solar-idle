@@ -1,0 +1,80 @@
+body {
+  margin: 0;
+  font-family: system-ui, 'Microsoft JhengHei', sans-serif;
+  color: #1f2933;
+  background: #f4f6f8;
+}
+
+main {
+  max-width: 480px;
+  margin: 48px auto;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #d5dbe1;
+  border-radius: 8px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+dl {
+  margin: 0 0 16px;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+progress {
+  width: 100%;
+}
+
+#goal {
+  margin: 4px 0 16px;
+}
+
+button {
+  padding: 10px 14px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #9aa5b1;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled {
+  color: #6b7680;
+  background: #eef1f4;
+  cursor: not-allowed;
+}
+
+#buy-panel,
+#buy-efficiency {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+#speeds {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+#speeds button[aria-pressed='true'] {
+  color: #fff;
+  background: #1f5f99;
+  border-color: #1f5f99;
+}

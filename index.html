@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>太陽能電廠</title>
+  </head>
+  <body>
+    <main>
+      <h1>太陽能電廠</h1>
+      <dl>
+        <div><dt>金額</dt><dd id="money"></dd></div>
+        <div><dt>每秒發電量</dt><dd id="rate"></dd></div>
+        <div><dt>目前天氣</dt><dd id="weather"></dd></div>
+        <div><dt>累積發電</dt><dd id="total"></dd></div>
+      </dl>
+      <progress id="progress" aria-label="目標進度"></progress>
+      <p id="goal"></p>
+      <button id="buy-panel" type="button"></button>
+      <button id="buy-efficiency" type="button"></button>
+      <div id="speeds" role="group" aria-label="遊戲速度">
+        <span>遊戲速度</span>
+        <button type="button" data-speed="1">1×</button>
+        <button type="button" data-speed="2">2×</button>
+        <button type="button" data-speed="3">3×</button>
+      </div>
+      <button id="reset" type="button">重置遊戲</button>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
