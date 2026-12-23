@@ -14,6 +14,7 @@ import {
   type State,
 } from './game.ts'
 import { loadSave, writeSave } from './save.ts'
+import { drawScene } from './scene.ts'
 
 const UPDATE_MS = 250
 const SAVE_MS = 10_000
@@ -22,6 +23,7 @@ function element<T extends HTMLElement>(id: string): T {
   return document.getElementById(id) as T
 }
 
+const sceneView = document.querySelector<SVGSVGElement>('#scene')!
 const moneyText = element('money')
 const rateText = element('rate')
 const weatherText = element('weather')
@@ -49,11 +51,23 @@ function loadState(): State {
 
 let game = newGame(loadState())
 let lastUpdate = Date.now()
+let drawnScene = ''
+
+// 每秒更新多次，只有板數或效率改變時才重畫街景
+function renderScene(): void {
+  const { state, weather } = game
+  sceneView.dataset.weather = weather.name
+  const key = `${state.panels}/${state.efficiency}`
+  if (key === drawnScene) return
+  sceneView.innerHTML = drawScene(state)
+  drawnScene = key
+}
 
 function render(): void {
   const { state, weather } = game
   const percent = Math.min(state.totalKwh / GOAL_KWH, 1) * 100
 
+  renderScene()
   moneyText.textContent = `${formatDown(state.money)} 元`
   rateText.textContent = `${twoDecimals.format(kwhPerSecond(state, weather.factor) * state.speed)} kWh`
   weatherText.textContent = `${weather.name}（×${weather.factor}）`

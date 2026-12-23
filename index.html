@@ -9,16 +9,19 @@
   <body>
     <main>
       <h1>太陽能電廠</h1>
+      <svg id="scene" viewBox="0 0 1000 640" role="img" aria-label="社區街景，屋頂上裝有太陽能板"></svg>
       <dl>
         <div><dt>金額</dt><dd id="money"></dd></div>
         <div><dt>每秒發電量</dt><dd id="rate"></dd></div>
         <div><dt>目前天氣</dt><dd id="weather"></dd></div>
         <div><dt>累積發電</dt><dd id="total"></dd></div>
       </dl>
+      <div class="shop">
+        <button id="buy-panel" type="button"></button>
+        <button id="buy-efficiency" type="button"></button>
+      </div>
       <progress id="progress" aria-label="目標進度"></progress>
       <p id="goal"></p>
-      <button id="buy-panel" type="button"></button>
-      <button id="buy-efficiency" type="button"></button>
       <div id="speeds" role="group" aria-label="遊戲速度">
         <span>遊戲速度</span>
         <button type="button" data-speed="1">1×</button>
