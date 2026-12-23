@@ -30,3 +30,9 @@
 - 超過 60 片的部分不畫在屋頂上，在右下角顯示「另有 N 片」，發電照常計算
 - 晴、多雲、雨的光線與景物不同
 - 效率等級越高，板子顏色越深，第 5 級後不再變化
+
+## 部署
+
+- 網址：https://lishihyu.github.io/solar-idle/
+- 推送到 main 時，GitHub Actions 依序執行測試、build，都通過才部署到 GitHub Pages
+- Vite 的 base 為 `/solar-idle/`，須與 repo 名稱一致
